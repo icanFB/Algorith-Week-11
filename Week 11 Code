@@ -7,7 +7,7 @@ class LList:
         self.head=None
     def add_front(self,data):
         new =Node(data)
-        if self.head is Node:
+        if self.head is None:
             self.head=new
         else:
             new.next=self.head
@@ -45,6 +45,19 @@ class LList:
                 tmp=tmp.next
             print(counter)
 
+    def sort(self):
+        if self.head is None:
+            self.head=None
+        tmp1 = self.head
+        while tmp1 is not None:
+            tmp2 = tmp1.next
+            while tmp2 is not None:
+                if tmp1.data > tmp2.data:
+                    temp = tmp1.data
+                    tmp1.data = tmp2.data
+                    tmp2.data = temp
+                tmp2 = tmp2.next
+            tmp1 = tmp1.next
 
     def display(self):
         tmp=self.head
@@ -67,6 +80,7 @@ for i in range(6):
     else:
         A.add_end(r)
 A.display()
+A.sort()
 print('_______')
-print(arr)
-#????????????????????? is it ............... ???
+print(arr)      
+
